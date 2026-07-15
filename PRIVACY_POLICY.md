@@ -1,6 +1,6 @@
 # Privacy Policy — My Gratitude Jar
 
-**Last updated:** March 25, 2026  
+**Last updated:** July 15, 2026  
 **Effective date:** March 4, 2026
 
 My Gratitude Jar ("the App", "we", "us", or "our") is a personal gratitude journaling application for Android developed by an independent developer. This Privacy Policy explains how we collect, use, store, and protect your information when you use the App.
@@ -17,6 +17,7 @@ By installing or using the App you agree to this Privacy Policy. If you do not a
 |---|---|
 | **Gratitude entries** | Text you write, mood selections, and the date of each entry |
 | **Photos** | Images you optionally attach to entries (compressed and stored as JPEG) |
+| **Voice memos (optional)** | Audio recordings you attach to entries (up to 15 seconds), plus optional transcript text and confidence score |
 | **Display name** | A name you choose to personalise the App |
 | **Memory capsules** | Titles and personal messages you write when sealing a memory capsule |
 | **Bug reports** | Title, description, and device information you submit through the in-app bug report form |
@@ -28,7 +29,7 @@ By installing or using the App you agree to this Privacy Policy. If you do not a
 |---|---|
 | **Firebase User ID** | A unique, anonymous identifier assigned when you first open the App |
 | **Analytics events** | Non-personal usage events such as app opens, entry counts, feature interactions (e.g. jar shaken, affirmation completed), mood check-in values (e.g. "grateful", "anxious"), and time-of-day window (morning/afternoon/evening). No gratitude entry text is included. |
-| **AI usage counters** | A daily count of AI feature uses (prompts generated, suggestions requested) stored per user ID to enforce rate limits. No entry text is stored in these counters. |
+| **AI usage counters** | A daily count of AI/voice feature uses (prompts generated, suggestions requested, voice memo quota checks) stored per user ID to enforce rate limits. No gratitude entry text is stored in these counters. |
 | **Crash & error reports** | Stack traces, device model, OS version, and app state at the time of a crash or error |
 | **Device information** | Browser/device user-agent string (collected only when you submit a bug report) |
 | **Subscription status** | Your subscription tier (free or premium) as managed by Google Play |
@@ -50,6 +51,7 @@ Signing in is **optional**. You can use the App fully without creating an accoun
 We use the information we collect to:
 
 - **Provide core functionality** — store, display, and organise your gratitude entries, streaks, and memory capsules
+- **Capture voice entries** — store and play optional voice memo recordings linked to gratitude entries
 - **Sync your data** — if you sign in, we sync your entries, streaks, profile, and liked quotes to the cloud so you can access them across devices
 - **Improve the App** — anonymous usage analytics help us understand which features are used and identify areas for improvement
 - **Fix bugs and crashes** — crash reports help us diagnose and resolve technical issues
@@ -57,6 +59,7 @@ We use the information we collect to:
 - **Process subscriptions** — manage your premium subscription through Google Play
 - **Generate personalised prompts** — for premium users, your selected mood and the current time of day are sent to Google's Gemini API (server-side) to generate a tailored daily journaling prompt. No gratitude entry text is ever sent to the AI service.
 - **Generate entry suggestions** — if you use the AI suggestion feature, the short mood description you type (up to 500 characters) is sent to Google's Gemini API to generate example gratitude entries.
+- **Transcribe voice memos** — if you choose voice memos, audio may be sent to Google Cloud Speech-to-Text to generate transcript text shown in-app.
 
 We **never** use your gratitude entry text or photos for advertising, marketing, profiling, or training AI/ML models. Mood data is sent to the Gemini API solely to generate prompts and suggestions on your behalf; we do not control Google's data use of API inputs — see [Google's Generative AI Terms](https://policies.google.com/privacy) for details.
 
@@ -70,16 +73,19 @@ All your data is stored locally on your device first. The App works fully offlin
 
 ### 3.2 Cloud Storage (Firebase)
 
-If you are signed in (including anonymously), the following data is synced to Google Cloud Firestore:
+If you are signed in (including anonymously), the following data is synced to cloud services:
 
-- Gratitude entries (text, mood, photos, dates)
+- Gratitude entries (text, mood, dates, and optional voice transcript fields)
+- Voice memo file metadata (for example storage path and download URL)
 - Streaks
 - User profile (display name, preferences)
 - Liked quotes
 - Bug reports
 - AI usage counters (daily count of AI feature calls per user, stored at `users/{your_id}/aiUsage/{date}`)
 
-Data is stored under your unique user ID at the path `users/{your_id}/...` in Firestore. Photos are stored inline as compressed image data — we do not use a separate file storage service.
+Voice memo audio files are stored in Firebase Cloud Storage under user-scoped paths (for example `users/{your_id}/voice-memos/{entry_id}.{ext}`).
+
+Data is stored under your unique user ID at paths such as `users/{your_id}/...` in Firestore and Firebase Cloud Storage.
 
 Cloud data is protected by Firebase Security Rules that restrict access to your own data only. Data is encrypted in transit (TLS) and at rest by Google Cloud.
 
@@ -97,11 +103,13 @@ The App uses the following third-party services, each with their own privacy pol
 |---|---|---|---|
 | **Firebase Authentication** | Google | User sign-in & identity | [Firebase Privacy](https://firebase.google.com/support/privacy) |
 | **Cloud Firestore** | Google | Cloud database for data sync | [Firebase Privacy](https://firebase.google.com/support/privacy) |
+| **Firebase Cloud Storage** | Google | Cloud storage for uploaded voice memo audio files | [Firebase Privacy](https://firebase.google.com/support/privacy) |
 | **Firebase Analytics** | Google | Anonymous usage analytics | [Firebase Privacy](https://firebase.google.com/support/privacy) |
 | **Firebase Crashlytics** | Google | Crash & error reporting | [Firebase Privacy](https://firebase.google.com/support/privacy) |
 | **Google Play Billing** | Google | Subscription payments | [Google Privacy Policy](https://policies.google.com/privacy) |
 | **RevenueCat** | RevenueCat Inc. | Subscription management | [RevenueCat Privacy](https://www.revenuecat.com/privacy/) |
 | **Google Gemini API** | Google | AI-generated daily prompts and entry suggestions (premium feature) — receives your selected mood and time of day, or a short mood description you type | [Google Privacy Policy](https://policies.google.com/privacy) |
+| **Google Cloud Speech-to-Text** | Google | Voice memo transcription (optional, user-initiated) | [Google Privacy Policy](https://policies.google.com/privacy) |
 | **Open-Meteo** | Open-Meteo | Weather data for the home screen — receives your approximate GPS coordinates to fetch local weather conditions | [Open-Meteo Privacy](https://open-meteo.com/en/terms) |
 
 We do not sell, rent, or share your personal data with any third parties for advertising or marketing purposes.
@@ -117,7 +125,7 @@ The App requests the following Android permissions:
 | **Internet** | Connect to Firebase, Google Play, and the weather and AI services |
 | **Camera** | Take photos to attach to gratitude entries (only when you choose to) |
 | **Photo/media access** | Select photos from your gallery to attach to entries |
-| **Microphone & audio settings** | Speech recognition for the daily affirmation feature (only when you choose to) |
+| **Microphone & audio settings** | Optional voice memo recording and optional speech recognition/transcription features (only when you choose to) |
 | **Notifications** | Send your daily gratitude reminder at your chosen time |
 | **Boot completed** | Restore your reminder alarm after a device restart |
 | **Location (coarse & fine)** | Fetch local weather conditions for the home screen weather widget. Location is sent directly to Open-Meteo and is never stored on our servers. |
@@ -147,7 +155,7 @@ All permissions are requested at the time of use — the App does not access you
 
 ### 7.2 Account Deletion
 
-To request complete deletion of your account and all associated data, please contact us at the email address listed below. We will delete your Firestore data, authentication record, and any bug reports within 30 days of your request.
+To request complete deletion of your account and all associated data, please contact us at the email address listed below. We will delete your Firestore data, Firebase Storage media files, authentication record, and any bug reports within 30 days of your request.
 
 ---
 
