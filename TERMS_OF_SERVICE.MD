@@ -1,7 +1,7 @@
 # Terms of Service — My Gratitude Jar
 
 **Effective Date:** 6 March 2026  
-**Last Updated:** 25 March 2026  
+**Last Updated:** 31 October 2026  
 **Operated by:** YP Rabs Development  
 **Contact:** devyprabs@gmail.com
 
@@ -19,7 +19,7 @@ These Terms constitute a legally binding agreement between you and YP Rabs Devel
 
 My Gratitude Jar is a personal journaling and mindfulness application that allows users to record gratitude entries, reflect on memories, practise daily affirmations, and access breathing exercises. The App is available on the Google Play Store and is operated from South Africa.
 
-The App includes a weather widget on the home screen that fetches local weather conditions using your device's location. Premium users also have access to AI-powered personalised journaling prompts and entry suggestions, generated using Google's Gemini API based on their selected mood and time of day.
+The App includes a weather widget on the home screen that fetches local weather conditions using your device's location. The App also offers AI-powered features generated using Google's Gemini API, including personalised journaling prompts and monthly recaps for premium users. Section 5.3 explains what data these features use.
 
 The App offers a free tier and an optional premium subscription with additional features, processed via Google Play Billing and managed by RevenueCat.
 
@@ -58,12 +58,14 @@ By using the App, you grant YP Rabs Development a limited, non-exclusive, royalt
 
 ### 5.3 AI Features
 
-When you use AI-powered features (premium), the following data is sent to Google's Gemini API on your behalf:
+When you use AI-powered features, the following data is sent to Google's Gemini API on your behalf:
 
-- Your selected mood and the current time of day (for the daily personalised prompt)
+- Your selected mood, the time of day, and up to three of your top entry topics (for the daily personalised prompt, premium)
 - A short mood description you type, up to 500 characters (for entry suggestions)
+- The time of day of your reminder and up to three of your top entry topics (for daily reminder text)
+- Your display name, the text of that month's entries (up to the first 300 characters of each), their moods and dates, and your journaling statistics (for monthly recaps, premium)
 
-No gratitude entry text or photos are ever sent to the AI service. AI-generated prompts and suggestions are provided as inspiration only and do not reflect the views of YP Rabs Development.
+Monthly recaps are the only feature that sends your saved entries to the AI service. Photos are never sent to it. AI-generated content is provided as inspiration only and does not reflect the views of YP Rabs Development.
 
 ### 5.4 Shared Content
 

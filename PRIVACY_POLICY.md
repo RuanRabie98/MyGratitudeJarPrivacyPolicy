@@ -1,6 +1,6 @@
 # Privacy Policy — My Gratitude Jar
 
-**Last updated:** July 15, 2026  
+**Last updated:** October 31, 2026  
 **Effective date:** March 4, 2026
 
 My Gratitude Jar ("the App", "we", "us", or "our") is a personal gratitude journaling application for Android developed by an independent developer. This Privacy Policy explains how we collect, use, store, and protect your information when you use the App.
@@ -22,6 +22,8 @@ By installing or using the App you agree to this Privacy Policy. If you do not a
 | **Memory capsules** | Titles and personal messages you write when sealing a memory capsule |
 | **Bug reports** | Title, description, and device information you submit through the in-app bug report form |
 | **Liked quotes** | Daily quotes you mark as favourites |
+| **Mood check-ins** | The mood you select, the time-of-day window, and the weather conditions at that time (condition, temperature, and wind speed, but not your location) |
+| **Custom affirmations** | Affirmations you write yourself, stored on your device only |
 
 ### 1.2 Information Collected Automatically
 
@@ -33,6 +35,7 @@ By installing or using the App you agree to this Privacy Policy. If you do not a
 | **Crash & error reports** | Stack traces, device model, OS version, and app state at the time of a crash or error |
 | **Device information** | Browser/device user-agent string (collected only when you submit a bug report) |
 | **Subscription status** | Your subscription tier (free or premium) as managed by Google Play |
+| **Theme counts** | Monthly counts of broad topics found in your entries and voice transcripts (for example "family: 3" or "work: 1"). Topics are detected on your device by keyword matching. The counts are stored in the cloud, without the entry text. |
 
 ### 1.3 Information from Third-Party Sign-In
 
@@ -52,16 +55,18 @@ We use the information we collect to:
 
 - **Provide core functionality** — store, display, and organise your gratitude entries, streaks, and memory capsules
 - **Capture voice entries** — store and play optional voice memo recordings linked to gratitude entries
-- **Sync your data** — if you sign in, we sync your entries, streaks, profile, and liked quotes to the cloud so you can access them across devices
+- **Back up and sync your data** — we sync your data to the cloud (see section 3.2). If you sign in, you can access it across devices
 - **Improve the App** — anonymous usage analytics help us understand which features are used and identify areas for improvement
 - **Fix bugs and crashes** — crash reports help us diagnose and resolve technical issues
 - **Send reminders** — deliver local notifications at your chosen time (never push marketing messages)
 - **Process subscriptions** — manage your premium subscription through Google Play
-- **Generate personalised prompts** — for premium users, your selected mood and the current time of day are sent to Google's Gemini API (server-side) to generate a tailored daily journaling prompt. No gratitude entry text is ever sent to the AI service.
+- **Generate personalised prompts** — for premium users, your selected mood, the current time of day, and up to three of your top entry topics (for example "family") are sent to Google's Gemini API (server-side) to generate a tailored daily journaling prompt. Entry text is not sent for this feature.
+- **Write reminder text** — if daily reminders are on, your reminder's time of day and up to three of your top entry topics are sent to Google's Gemini API to write your notification text. Entry text is not sent for this feature.
+- **Generate monthly recaps** — if you are a premium user and open a monthly recap, your display name, the text of that month's entries (up to the first 300 characters of each), their moods, dates, and times of day, and your journaling statistics are sent to Google's Gemini API to write the recap. The finished recap and statistics are stored in the cloud under your user ID. Recaps are the only feature that sends your saved entries to an AI service. Photos and voice recordings are not included.
 - **Generate entry suggestions** — if you use the AI suggestion feature, the short mood description you type (up to 500 characters) is sent to Google's Gemini API to generate example gratitude entries.
 - **Transcribe voice memos** — if you choose voice memos, audio may be sent to Google Cloud Speech-to-Text to generate transcript text shown in-app.
 
-We **never** use your gratitude entry text or photos for advertising, marketing, profiling, or training AI/ML models. Mood data is sent to the Gemini API solely to generate prompts and suggestions on your behalf; we do not control Google's data use of API inputs — see [Google's Generative AI Terms](https://policies.google.com/privacy) for details.
+We **never** use your gratitude entry text or photos for advertising, marketing, or profiling, and we do not train AI/ML models on them. The data above is sent to the Gemini API solely to provide these features on your behalf; we do not control Google's data use of API inputs — see [Google's Generative AI Terms](https://policies.google.com/privacy) for details.
 
 ---
 
@@ -80,6 +85,11 @@ If you are signed in (including anonymously), the following data is synced to cl
 - Streaks
 - User profile (display name, preferences)
 - Liked quotes
+- Memory capsules (titles, messages, dates, and which entries they contain)
+- Mood check-ins, including the weather conditions recorded with them
+- Generated daily prompts
+- Monthly recaps and their statistics
+- Theme counts and your total entry count
 - Bug reports
 - AI usage counters (daily count of AI feature calls per user, stored at `users/{your_id}/aiUsage/{date}`)
 
@@ -108,9 +118,12 @@ The App uses the following third-party services, each with their own privacy pol
 | **Firebase Crashlytics** | Google | Crash & error reporting | [Firebase Privacy](https://firebase.google.com/support/privacy) |
 | **Google Play Billing** | Google | Subscription payments | [Google Privacy Policy](https://policies.google.com/privacy) |
 | **RevenueCat** | RevenueCat Inc. | Subscription management | [RevenueCat Privacy](https://www.revenuecat.com/privacy/) |
-| **Google Gemini API** | Google | AI-generated daily prompts and entry suggestions (premium feature) — receives your selected mood and time of day, or a short mood description you type | [Google Privacy Policy](https://policies.google.com/privacy) |
+| **Google Gemini API** | Google | AI-generated prompts, entry suggestions, reminder text, and monthly recaps — receives the data described in section 2, including entry text for monthly recaps | [Google Privacy Policy](https://policies.google.com/privacy) |
 | **Google Cloud Speech-to-Text** | Google | Voice memo transcription (optional, user-initiated) | [Google Privacy Policy](https://policies.google.com/privacy) |
 | **Open-Meteo** | Open-Meteo | Weather data for the home screen — receives your approximate GPS coordinates to fetch local weather conditions | [Open-Meteo Privacy](https://open-meteo.com/en/terms) |
+| **ZenQuotes** | ZenQuotes | Quote of the day — requested by our servers, so it receives none of your data | [ZenQuotes](https://zenquotes.io/) |
+| **Woof Affirmations API** | Independent developer | Daily affirmations — your device requests these directly, so the service can see your IP address. No journal data is sent. | [Service](https://woof-affirmations-api.vercel.app/) |
+| **Android speech recognition** | Your device's speech service, usually Google | Checks spoken affirmations and provides backup voice memo transcription. Your device's service may process the audio. | [Google Privacy Policy](https://policies.google.com/privacy) |
 
 We do not sell, rent, or share your personal data with any third parties for advertising or marketing purposes.
 
@@ -161,7 +174,7 @@ To request complete deletion of your account and all associated data, please con
 
 ## 8. Children's Privacy
 
-The App is **not directed at children under the age of 13**. We do not knowingly collect personal information from children under 13. If you are a parent or guardian and believe your child has provided us with personal data, please contact us so we can delete it.
+The App is **not specifically directed at children under the age of 13**, but they may use it with the consent of a parent or legal guardian. We do not knowingly collect personal information from children under 13 without that consent. If you are a parent or guardian and believe your child has provided us with personal data without your consent, please contact us so we can delete it.
 
 ---
 
