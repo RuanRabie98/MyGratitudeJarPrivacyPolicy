@@ -1,6 +1,6 @@
 # Privacy Policy — My Gratitude Jar
 
-**Last updated:** October 31, 2026  
+**Last updated:** December 29, 2026  
 **Effective date:** March 4, 2026
 
 My Gratitude Jar ("the App", "we", "us", or "our") is a personal gratitude journaling application for Android developed by an independent developer. This Privacy Policy explains how we collect, use, store, and protect your information when you use the App.
@@ -17,7 +17,7 @@ By installing or using the App you agree to this Privacy Policy. If you do not a
 |---|---|
 | **Gratitude entries** | Text you write, mood selections, and the date of each entry |
 | **Photos** | Images you optionally attach to entries (compressed and stored as JPEG) |
-| **Voice memos (optional)** | Audio recordings you attach to entries (up to 15 seconds), plus optional transcript text and confidence score |
+| **Voice memos (optional)** | Audio recordings you attach to entries (up to 15 seconds), plus the automatically generated transcript text and confidence score |
 | **Display name** | A name you choose to personalise the App |
 | **Memory capsules** | Titles and personal messages you write when sealing a memory capsule |
 | **Bug reports** | Title, description, and device information you submit through the in-app bug report form |
@@ -64,7 +64,7 @@ We use the information we collect to:
 - **Write reminder text** — if daily reminders are on, your reminder's time of day and up to three of your top entry topics are sent to Google's Gemini API to write your notification text. Entry text is not sent for this feature.
 - **Generate monthly recaps** — if you are a premium user and open a monthly recap, your display name, the text of that month's entries (up to the first 300 characters of each), their moods, dates, and times of day, and your journaling statistics are sent to Google's Gemini API to write the recap. The finished recap and statistics are stored in the cloud under your user ID. Recaps are the only feature that sends your saved entries to an AI service. Photos and voice recordings are not included.
 - **Generate entry suggestions** — if you use the AI suggestion feature, the short mood description you type (up to 500 characters) is sent to Google's Gemini API to generate example gratitude entries.
-- **Transcribe voice memos** — if you choose voice memos, audio may be sent to Google Cloud Speech-to-Text to generate transcript text shown in-app.
+- **Transcribe voice memos** — if you record a voice memo, the recording is sent automatically to Google Cloud Speech-to-Text as soon as you stop recording, before you save the entry, to generate transcript text shown in-app. This happens even if you then discard the recording. Your device's speech recognition service may also process the audio as a backup. If you do not want audio sent for transcription, do not record a voice memo.
 
 We **never** use your gratitude entry text or photos for advertising, marketing, or profiling, and we do not train AI/ML models on them. The data above is sent to the Gemini API solely to provide these features on your behalf; we do not control Google's data use of API inputs — see [Google's Generative AI Terms](https://policies.google.com/privacy) for details.
 
@@ -119,7 +119,7 @@ The App uses the following third-party services, each with their own privacy pol
 | **Google Play Billing** | Google | Subscription payments | [Google Privacy Policy](https://policies.google.com/privacy) |
 | **RevenueCat** | RevenueCat Inc. | Subscription management | [RevenueCat Privacy](https://www.revenuecat.com/privacy/) |
 | **Google Gemini API** | Google | AI-generated prompts, entry suggestions, reminder text, and monthly recaps — receives the data described in section 2, including entry text for monthly recaps | [Google Privacy Policy](https://policies.google.com/privacy) |
-| **Google Cloud Speech-to-Text** | Google | Voice memo transcription (optional, user-initiated) | [Google Privacy Policy](https://policies.google.com/privacy) |
+| **Google Cloud Speech-to-Text** | Google | Voice memo transcription — automatically receives each voice memo you record, when you stop recording | [Google Privacy Policy](https://policies.google.com/privacy) |
 | **Open-Meteo** | Open-Meteo | Weather data for the home screen — receives your approximate GPS coordinates to fetch local weather conditions | [Open-Meteo Privacy](https://open-meteo.com/en/terms) |
 | **ZenQuotes** | ZenQuotes | Quote of the day — requested by our servers, so it receives none of your data | [ZenQuotes](https://zenquotes.io/) |
 | **Woof Affirmations API** | Independent developer | Daily affirmations — your device requests these directly, so the service can see your IP address. No journal data is sent. | [Service](https://woof-affirmations-api.vercel.app/) |
@@ -138,7 +138,7 @@ The App requests the following Android permissions:
 | **Internet** | Connect to Firebase, Google Play, and the weather and AI services |
 | **Camera** | Take photos to attach to gratitude entries (only when you choose to) |
 | **Photo/media access** | Select photos from your gallery to attach to entries |
-| **Microphone & audio settings** | Optional voice memo recording and optional speech recognition/transcription features (only when you choose to) |
+| **Microphone & audio settings** | Voice memo recording, which includes automatic transcription, and spoken affirmation checks (only when you choose to use these features) |
 | **Notifications** | Send your daily gratitude reminder at your chosen time |
 | **Boot completed** | Restore your reminder alarm after a device restart |
 | **Location (coarse & fine)** | Fetch local weather conditions for the home screen weather widget. Location is sent directly to Open-Meteo and is never stored on our servers. |
