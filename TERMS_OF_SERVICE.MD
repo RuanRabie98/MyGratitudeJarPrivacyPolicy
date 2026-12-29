@@ -1,7 +1,7 @@
 # Terms of Service — My Gratitude Jar
 
 **Effective Date:** 6 March 2026  
-**Last Updated:** 31 October 2026  
+**Last Updated:** 29 December 2026  
 **Operated by:** YP Rabs Development  
 **Contact:** devyprabs@gmail.com
 
@@ -65,13 +65,23 @@ When you use AI-powered features, the following data is sent to Google's Gemini 
 - The time of day of your reminder and up to three of your top entry topics (for daily reminder text)
 - Your display name, the text of that month's entries (up to the first 300 characters of each), their moods and dates, and your journaling statistics (for monthly recaps, premium)
 
-Monthly recaps are the only feature that sends your saved entries to the AI service. Photos are never sent to it. AI-generated content is provided as inspiration only and does not reflect the views of YP Rabs Development.
+Monthly recaps are the only feature that sends your saved entries to the AI service. Photos and voice recordings are never sent to it, but transcript text you insert into an entry becomes part of that entry's text. AI-generated content is provided as inspiration only and does not reflect the views of YP Rabs Development.
 
 ### 5.4 Shared Content
 
 The App allows you to export individual journal entries and quotes as image cards for sharing externally (for example, to WhatsApp or other messaging platforms). When you share content outside the App, the text displayed on the image card is fixed at the time of export and cannot be edited. You retain full ownership of any content you share.
 
 By exporting and sharing content, you accept responsibility for the content you choose to share and ensure it complies with the terms of any third-party platform you share it on.
+
+### 5.5 Voice Memos
+
+You may choose to attach a voice memo of up to 15 seconds to an entry. Free users can save one voice memo per day; premium users have no daily limit. When you use this feature:
+
+- Your recording is sent to Google Cloud Speech-to-Text for transcription as soon as you stop recording, before you save the entry
+- Your device's own speech recognition service (usually provided by Google) may also process the audio as a backup
+- If you save the entry, the recording is stored on your device and in Firebase Cloud Storage, and any transcript is saved with the entry
+
+Transcripts are generated automatically and may contain errors. Please make sure you have the consent of anyone else whose voice you record.
 
 ---
 
@@ -119,6 +129,7 @@ The App collects the following personal information:
 - Name or display name (provided by you)
 - Email address (when you sign in)
 - Journal entry text (stored securely in Firebase, provided by Google)
+- Voice memo recordings and their transcripts, if you use voice memos (see section 5.5)
 - Mood check-in values and time-of-day window (e.g. "grateful", "morning")
 - Device location (used only to fetch weather data; not stored on our servers)
 - Device and usage data via Firebase Analytics (anonymised)
@@ -133,16 +144,19 @@ Your data is used solely to:
 - Sync your data across devices when you are signed in
 - Monitor app stability and fix bugs
 - Understand how users interact with the App in aggregate
-- Generate personalised journaling prompts and suggestions via AI (premium users only)
+- Generate entry suggestions and reminder text via AI and, for premium users, personalised journaling prompts and monthly recaps
+- Transcribe voice memos you record
 
 ### 8.3 Data Sharing
 
 We do not sell your personal data. We do not share your personal data with third parties for advertising purposes. Your data may be processed by the following trusted third-party service providers solely to deliver the App's functionality:
 
-- **Google Firebase** — authentication, cloud storage, and analytics
+- **Google Firebase** — authentication, cloud storage (including voice memo recordings), analytics, and crash reporting
 - **RevenueCat** — subscription and billing management
 - **Google Play Billing** — payment processing
-- **Google Gemini API** — AI-generated prompts and suggestions (premium feature); receives your selected mood, time of day, and/or a short mood description you type
+- **Google Gemini API** — AI-generated entry suggestions and reminder text, plus personalised prompts and monthly recaps for premium users; receives the data described in section 5.3, including your display name and entry text for monthly recaps
+- **Google Cloud Speech-to-Text** — voice memo transcription; receives your voice memo recordings
+- **Your device's speech recognition service** (usually Google) — backup voice memo transcription; may process audio while you record
 - **Open-Meteo** — weather data; receives your approximate GPS coordinates to fetch local weather conditions
 
 ### 8.4 Data Retention and Deletion
@@ -167,7 +181,8 @@ The App integrates with the following third-party services:
 | **Firebase Analytics** | Google | Anonymous usage analytics |
 | **Google Play Billing** | Google | Payment processing |
 | **RevenueCat** | RevenueCat Inc. | Subscription management |
-| **Google Gemini API** | Google | AI-generated prompts and entry suggestions (premium) |
+| **Google Gemini API** | Google | AI-generated entry suggestions and reminder text; personalised prompts and monthly recaps (premium) |
+| **Google Cloud Speech-to-Text** | Google | Voice memo transcription |
 | **Open-Meteo** | Open-Meteo | Weather data for the home screen weather widget |
 
 Your use of these services is governed by their respective terms and privacy policies. We are not responsible for the practices of any third-party service providers.
